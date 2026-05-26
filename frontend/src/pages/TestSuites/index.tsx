@@ -156,8 +156,7 @@ export default function TestSuites() {
           新建套件
         </Button>
       </div>
-      <div style={{ marginBottom: 16 }}>
-        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+      <div className="page-toolbar">
           <Space size="middle">
             <Select
               style={{ width: 200 }}
@@ -177,17 +176,6 @@ export default function TestSuites() {
             />
             <Button type="primary" onClick={handleFilter}>筛选</Button>
           </Space>
-          <Button type="primary" onClick={() => {
-            setEditing(null);
-            form.resetFields();
-            setSelectedKeys([]);
-            setApiCases([]);
-            setUiCases([]);
-            setModalOpen(true);
-          }}>
-            新建套件
-          </Button>
-        </div>
       </div>
 
       <Table

@@ -1,7 +1,5 @@
 /**
- * 仪表盘页 — Vue 清新企业风格
- * - 顶部摘要卡片行（彩色图标 + 渐变背景）
- * - 项目卡片网格（Indigo 强调 + 彩色阴影）
+ * 仪表盘页 — 蓝白清爽企业风格
  */
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -26,16 +24,15 @@ interface ProjectStats {
   failed_executions: number;
 }
 
-/* ── 摘要卡片样式 ── */
 const summaryCard = (bg: string): React.CSSProperties => ({
   background: `linear-gradient(135deg, ${bg} 0%, #FFFFFF 100%)`,
-  borderRadius: 16,
-  border: '1px solid #E2E8F0',
+  borderRadius: 18,
+  border: '1px solid rgba(215, 227, 245, 0.70)',
   padding: '20px 24px',
   display: 'flex',
   alignItems: 'center',
   gap: 16,
-  boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+  boxShadow: '0 12px 28px rgba(47, 102, 176, 0.08)',
 });
 
 export default function Dashboard() {
@@ -92,36 +89,36 @@ export default function Dashboard() {
     : 0;
 
   const summaries = [
-    { label: '项目总数', value: projects.length, icon: <ProjectOutlined />, color: '#4F46E5', bg: '#EEF2FF' },
-    { label: '接口用例', value: totalStats.api, icon: <ApiOutlined />, color: '#7C3AED', bg: '#F5F3FF' },
-    { label: 'UI 用例', value: totalStats.ui, icon: <ChromeOutlined />, color: '#06B6D4', bg: '#ECFEFF' },
+    { label: '项目总数', value: projects.length, icon: <ProjectOutlined />, color: '#1677FF', bg: '#E6F4FF' },
+    { label: '接口用例', value: totalStats.api, icon: <ApiOutlined />, color: '#0EA5E9', bg: '#E0F7FF' },
+    { label: 'UI 用例', value: totalStats.ui, icon: <ChromeOutlined />, color: '#0891B2', bg: '#ECFEFF' },
     { label: '执行次数', value: totalStats.executions, icon: <PlayCircleOutlined />, color: '#10B981', bg: '#ECFDF5' },
   ];
 
+  const progressColors = (rate: number) =>
+    rate >= 80
+      ? { '0%': '#1677FF', '100%': '#0EA5E9' }
+      : rate >= 50
+      ? { '0%': '#F59E0B', '100%': '#FBBF24' }
+      : { '0%': '#EF4444', '100%': '#F87171' };
+
   return (
     <div style={{ animation: 'fadeIn 350ms ease' }}>
-      {/* ── 标题 ── */}
       <div className="page-header">
         <div>
           <h2>仪表盘</h2>
-          <p style={{ color: '#94A3B8', fontSize: 13, marginTop: 2 }}>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13, marginTop: 2 }}>
             自动化测试平台 · 运行概览
           </p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span style={{ color: '#64748B', fontSize: 13, fontWeight: 500 }}>整体通过率</span>
+          <span style={{ color: 'var(--color-text-secondary)', fontSize: 13, fontWeight: 500 }}>整体通过率</span>
           <Progress
             type="circle"
             percent={totalPassRate}
             size={48}
-            strokeColor={
-              totalPassRate >= 80
-                ? { '0%': '#4F46E5', '100%': '#7C3AED' }
-                : totalPassRate >= 50
-                ? { '0%': '#F59E0B', '100%': '#FBBF24' }
-                : { '0%': '#EF4444', '100%': '#F87171' }
-            }
-            railColor="#E2E8F0"
+            strokeColor={progressColors(totalPassRate)}
+            railColor="#D7DCE5"
             strokeWidth={6}
             format={(p) => (
               <span style={{ fontSize: 13, fontWeight: 700, fontFamily: 'JetBrains Mono, Fira Code, monospace' }}>
@@ -132,7 +129,6 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* ── 摘要卡片行 ── */}
       <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
         {summaries.map((s) => (
           <Col xs={12} sm={12} md={6} key={s.label}>
@@ -146,11 +142,11 @@ export default function Dashboard() {
                 {s.icon}
               </div>
               <div>
-                <div style={{ fontSize: 11, color: '#94A3B8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                <div style={{ fontSize: 11, color: '#8C96A6', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 }}>
                   {s.label}
                 </div>
                 <div style={{
-                  fontSize: 26, fontWeight: 800, color: '#0F172A',
+                  fontSize: 26, fontWeight: 800, color: '#050816',
                   fontFamily: 'JetBrains Mono, Fira Code, monospace',
                   lineHeight: 1.2,
                 }}>
@@ -162,7 +158,6 @@ export default function Dashboard() {
         ))}
       </Row>
 
-      {/* ── 项目卡片 ── */}
       <Row gutter={[16, 16]}>
         {projects.map((p, i) => {
           const s = statsMap[p.id];
@@ -171,23 +166,23 @@ export default function Dashboard() {
             <Col xs={24} sm={12} lg={8} xl={6} key={p.id}>
               <Card
                 title={
-                  <span style={{ color: '#0F172A', fontWeight: 700, fontSize: 15 }}>
+                  <span style={{ color: '#050816', fontWeight: 700, fontSize: 15 }}>
                     {p.name}
                   </span>
                 }
                 extra={
                   <a onClick={() => navigate(`/api-testcases?project_id=${p.id}`)}
-                    style={{ fontSize: 13, fontWeight: 600, color: '#4F46E5' }}>
+                    style={{ fontSize: 13, fontWeight: 600, color: '#1677FF' }}>
                     进入 →
                   </a>
                 }
                 hoverable
                 style={{
                   animation: `fadeIn ${250 + i * 70}ms ease both`,
-                  borderTop: '3px solid #4F46E5',
+                  borderTop: '3px solid #1677FF',
                 }}
               >
-                <p style={{ color: '#94A3B8', fontSize: 13, minHeight: 32, marginBottom: 12 }}>
+                <p style={{ color: '#8C96A6', fontSize: 13, minHeight: 32, marginBottom: 12 }}>
                   {p.description || '暂无描述'}
                 </p>
 
@@ -196,28 +191,28 @@ export default function Dashboard() {
                     <Row gutter={8}>
                       <Col span={6}>
                         <Statistic
-                          title={<span style={{ fontSize: 10, color: '#94A3B8', fontWeight: 600 }}>接口</span>}
+                          title={<span style={{ fontSize: 10, color: '#8C96A6', fontWeight: 600 }}>接口</span>}
                           value={s.api_testcases_count}
-                          styles={{ content: { fontSize: 16, fontFamily: 'JetBrains Mono, Fira Code, monospace', fontWeight: 700, color: '#4F46E5' } }}
+                          styles={{ content: { fontSize: 16, fontFamily: 'JetBrains Mono, Fira Code, monospace', fontWeight: 700, color: '#1677FF' } }}
                         />
                       </Col>
                       <Col span={6}>
                         <Statistic
-                          title={<span style={{ fontSize: 10, color: '#94A3B8', fontWeight: 600 }}>UI</span>}
+                          title={<span style={{ fontSize: 10, color: '#8C96A6', fontWeight: 600 }}>UI</span>}
                           value={s.ui_testcases_count}
-                          styles={{ content: { fontSize: 16, fontFamily: 'JetBrains Mono, Fira Code, monospace', fontWeight: 700, color: '#7C3AED' } }}
+                          styles={{ content: { fontSize: 16, fontFamily: 'JetBrains Mono, Fira Code, monospace', fontWeight: 700, color: '#0EA5E9' } }}
                         />
                       </Col>
                       <Col span={6}>
                         <Statistic
-                          title={<span style={{ fontSize: 10, color: '#94A3B8', fontWeight: 600 }}>套件</span>}
+                          title={<span style={{ fontSize: 10, color: '#8C96A6', fontWeight: 600 }}>套件</span>}
                           value={s.suites_count}
-                          styles={{ content: { fontSize: 16, fontFamily: 'JetBrains Mono, Fira Code, monospace', fontWeight: 700, color: '#06B6D4' } }}
+                          styles={{ content: { fontSize: 16, fontFamily: 'JetBrains Mono, Fira Code, monospace', fontWeight: 700, color: '#0891B2' } }}
                         />
                       </Col>
                       <Col span={6}>
                         <Statistic
-                          title={<span style={{ fontSize: 10, color: '#94A3B8', fontWeight: 600 }}>执行</span>}
+                          title={<span style={{ fontSize: 10, color: '#8C96A6', fontWeight: 600 }}>执行</span>}
                           value={s.total_executions}
                           styles={{ content: { fontSize: 16, fontFamily: 'JetBrains Mono, Fira Code, monospace', fontWeight: 700 } }}
                         />
@@ -226,7 +221,7 @@ export default function Dashboard() {
 
                     <div style={{ marginTop: 14 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 5 }}>
-                        <span style={{ fontSize: 11, color: '#94A3B8', fontWeight: 600 }}>通过率</span>
+                        <span style={{ fontSize: 11, color: '#8C96A6', fontWeight: 600 }}>通过率</span>
                         <span style={{
                           fontSize: 13, fontWeight: 700,
                           fontFamily: 'JetBrains Mono, Fira Code, monospace',
@@ -239,14 +234,8 @@ export default function Dashboard() {
                         percent={rate}
                         showInfo={false}
                         size="small"
-                        strokeColor={
-                          rate >= 80
-                            ? { '0%': '#4F46E5', '100%': '#7C3AED' }
-                            : rate >= 50
-                            ? { '0%': '#F59E0B', '100%': '#FBBF24' }
-                            : { '0%': '#EF4444', '100%': '#F87171' }
-                        }
-                        railColor="#E2E8F0"
+                        strokeColor={progressColors(rate)}
+                        railColor="#D7DCE5"
                       />
                     </div>
 
@@ -261,7 +250,7 @@ export default function Dashboard() {
                   <Row gutter={8} style={{ marginTop: 4 }}>
                     {['接口', 'UI', '套件', '执行'].map((l) => (
                       <Col span={6} key={l}>
-                        <Statistic title={l} value="-" styles={{ content: { color: '#C0C0C0' } }} />
+                        <Statistic title={l} value="-" styles={{ content: { color: '#CBD5E1' } }} />
                       </Col>
                     ))}
                   </Row>
@@ -275,7 +264,7 @@ export default function Dashboard() {
       {projects.length === 0 && (
         <Card style={{ textAlign: 'center', padding: 60 }}>
           <AppstoreOutlined style={{ fontSize: 48, color: '#CBD5E1', marginBottom: 12 }} />
-          <p style={{ color: '#94A3B8', fontSize: 15 }}>暂无项目，请先创建项目</p>
+          <p style={{ color: '#8C96A6', fontSize: 15 }}>暂无项目，请先创建项目</p>
         </Card>
       )}
     </div>

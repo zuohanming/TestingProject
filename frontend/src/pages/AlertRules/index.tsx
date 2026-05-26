@@ -68,7 +68,18 @@ export default function AlertRules() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
+      <div className="page-header">
+        <div>
+          <h2>告警规则</h2>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13, marginTop: 2 }}>
+            配置项目失败率阈值与通知策略
+          </p>
+        </div>
+        <Button type="primary" disabled={!projectId} onClick={() => { setEditing(null); form.resetFields(); setModalOpen(true); }}>
+          新建告警规则
+        </Button>
+      </div>
+      <div className="page-toolbar">
         <Space>
           <span>选择项目：</span>
           <Select
@@ -79,9 +90,6 @@ export default function AlertRules() {
             options={projects.map((p) => ({ label: p.name, value: p.id }))}
           />
         </Space>
-        <Button type="primary" disabled={!projectId} onClick={() => { setEditing(null); form.resetFields(); setModalOpen(true); }}>
-          新建告警规则
-        </Button>
       </div>
       <Table rowKey="id" columns={columns} dataSource={rules} loading={loading} />
       <Modal

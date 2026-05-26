@@ -198,7 +198,16 @@ export default function ApiTestCases() {
   ];
 
   return (
-    <div style={{ display: 'flex', gap: 16, height: 'calc(100vh - 130px)' }}>
+    <div>
+      <div className="page-header">
+        <div>
+          <h2>接口用例</h2>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13, marginTop: 2 }}>
+            按项目与模块维护 API 自动化测试用例
+          </p>
+        </div>
+      </div>
+    <div className="page-split">
       {/* 左侧：项目树 */}
       <Card
         size="small"
@@ -217,8 +226,8 @@ export default function ApiTestCases() {
       </Card>
 
       {/* 右侧：工具栏 + 表格 */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-        <div style={{ marginBottom: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="page-split-main">
+        <div className="page-toolbar">
           <Space size="middle">
             <Input
               style={{ width: 220 }}
@@ -303,6 +312,8 @@ export default function ApiTestCases() {
           style={{}}
           scroll={{ y: 'calc(100vh - 240px)' }}
         />
+      </div>
+    </div>
 
         <Modal
           title={editing ? '编辑接口用例' : '新建接口用例'}
@@ -441,7 +452,6 @@ export default function ApiTestCases() {
           ))}
           {versions.length === 0 && <p style={{ color: 'var(--color-text-muted)', textAlign: 'center' }}>暂无版本记录</p>}
         </Modal>
-      </div>
     </div>
   );
 }

@@ -205,7 +205,16 @@ export default function UiTestCases() {
   ];
 
   return (
-    <div style={{ display: 'flex', gap: 16, height: 'calc(100vh - 130px)' }}>
+    <div>
+      <div className="page-header">
+        <div>
+          <h2>UI 用例</h2>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13, marginTop: 2 }}>
+            按项目模块编排 Playwright UI 自动化步骤
+          </p>
+        </div>
+      </div>
+    <div className="page-split">
       {/* 左侧：模块树 */}
       <Card
         size="small"
@@ -224,8 +233,8 @@ export default function UiTestCases() {
       </Card>
 
       {/* 右侧：工具栏 + 表格 */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-        <div style={{ marginBottom: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="page-split-main">
+        <div className="page-toolbar">
           <Space size="middle">
             <Input
               style={{ width: 220 }}
@@ -307,6 +316,8 @@ export default function UiTestCases() {
           style={{}}
           scroll={{ y: 'calc(100vh - 280px)' }}
         />
+      </div>
+    </div>
 
         <Modal
           title={editing ? '编辑UI用例' : '新建UI用例'}
@@ -398,7 +409,6 @@ export default function UiTestCases() {
           ))}
           {versions.length === 0 && <p style={{ color: 'var(--color-text-muted)', textAlign: 'center' }}>暂无版本记录</p>}
         </Modal>
-      </div>
     </div>
   );
 }

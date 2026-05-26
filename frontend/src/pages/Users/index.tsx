@@ -125,8 +125,15 @@ export default function Users() {
 
   return (
     <div>
-      <h2>用户管理</h2>
-      <Table rowKey='id' columns={columns} dataSource={users} loading={loading} style={{ marginTop: 16 }} />
+      <div className="page-header">
+        <div>
+          <h2>用户管理</h2>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13, marginTop: 2 }}>
+            管理平台用户、传统角色与 RBAC 角色分配
+          </p>
+        </div>
+      </div>
+      <Table rowKey='id' columns={columns} dataSource={users} loading={loading} />
 
       <Modal
         title='编辑用户'

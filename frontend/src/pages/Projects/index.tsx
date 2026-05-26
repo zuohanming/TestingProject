@@ -109,7 +109,7 @@ export default function Projects() {
                 hoverable
                 style={{
                   animation: `fadeIn ${250 + i * 70}ms ease both`,
-                  borderTop: '3px solid #4F46E5',
+                  borderTop: '3px solid #1677FF',
                 }}
               >
                 <p style={{ color: 'var(--color-text-muted)', fontSize: 13, minHeight: 32, marginBottom: 12 }}>

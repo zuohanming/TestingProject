@@ -22,12 +22,12 @@ import type { Execution } from '../../types';
 const { Title, Text, Paragraph } = Typography;
 
 const STATUS_CONFIG: Record<string, { color: string; label: string; icon: React.ReactNode; bg: string; gradient: string }> = {
-  pending:   { color: '#d9d9d9', label: '等待中', icon: <ClockCircleOutlined />,       bg: '#fafafa', gradient: 'linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%)' },
-  running:   { color: '#1890ff', label: '运行中', icon: <ThunderboltOutlined />,        bg: '#e6f7ff', gradient: 'linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%)' },
-  passed:    { color: '#52c41a', label: '通过',   icon: <CheckCircleFilled />,           bg: '#f6ffed', gradient: 'linear-gradient(135deg, #f6ffed 0%, #d9f7be 100%)' },
-  failed:    { color: '#ff4d4f', label: '失败',   icon: <CloseCircleFilled />,           bg: '#fff2f0', gradient: 'linear-gradient(135deg, #fff2f0 0%, #ffccc7 100%)' },
-  error:     { color: '#cf1322', label: '异常',   icon: <CloseCircleFilled />,           bg: '#fff2f0', gradient: 'linear-gradient(135deg, #fff1f0 0%, #ffa39e 100%)' },
-  cancelled: { color: '#8c8c8c', label: '已取消', icon: <CloseCircleFilled />,           bg: '#f5f5f5', gradient: 'linear-gradient(135deg, #f5f5f5 0%, #d9d9d9 100%)' },
+  pending:   { color: '#94a3b8', label: '等待中', icon: <ClockCircleOutlined />,       bg: '#f8fbff', gradient: 'linear-gradient(135deg, #f8fbff 0%, #edf6ff 100%)' },
+  running:   { color: '#1677ff', label: '运行中', icon: <ThunderboltOutlined />,        bg: '#e6f4ff', gradient: 'linear-gradient(135deg, #f8fbff 0%, #d8ecff 100%)' },
+  passed:    { color: '#10b981', label: '通过',   icon: <CheckCircleFilled />,           bg: '#ecfdf5', gradient: 'linear-gradient(135deg, #f8fbff 0%, #dcfce7 100%)' },
+  failed:    { color: '#ef4444', label: '失败',   icon: <CloseCircleFilled />,           bg: '#fff1f2', gradient: 'linear-gradient(135deg, #f8fbff 0%, #ffe4e6 100%)' },
+  error:     { color: '#dc2626', label: '异常',   icon: <CloseCircleFilled />,           bg: '#fff1f2', gradient: 'linear-gradient(135deg, #f8fbff 0%, #fecaca 100%)' },
+  cancelled: { color: '#64748b', label: '已取消', icon: <CloseCircleFilled />,           bg: '#f8fbff', gradient: 'linear-gradient(135deg, #f8fbff 0%, #e2e8f0 100%)' },
 };
 
 const TYPE_LABEL: Record<string, string> = {
@@ -149,22 +149,30 @@ export default function Reports() {
   return (
     <div style={{ maxWidth: 1160, margin: '0 auto' }}>
       {/* ====== 顶部导航栏 ====== */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-        <Button type="link" icon={<ArrowLeftOutlined />} onClick={() => navigate('/executions')} style={{ padding: 0 }}>
-          返回执行历史
-        </Button>
+      <div className="page-header">
+        <div>
+          <h2>测试报告</h2>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13, marginTop: 2 }}>
+            查看执行结果、步骤明细与原始响应数据
+          </p>
+        </div>
         <Space size="small">
           <Button icon={<DownloadOutlined />} onClick={() => handleExport('html')}>导出 HTML</Button>
           <Button icon={<FileTextOutlined />} onClick={() => handleExport('pdf')}>导出 PDF</Button>
           <Button onClick={() => handleExport('json')}>导出 JSON</Button>
         </Space>
       </div>
+      <div style={{ marginBottom: 16 }}>
+        <Button type="link" icon={<ArrowLeftOutlined />} onClick={() => navigate('/executions')} style={{ padding: 0 }}>
+          返回执行历史
+        </Button>
+      </div>
 
       {/* ====== 报告头部横幅 ====== */}
       <Card
         style={{
-          marginBottom: 24, borderRadius: 12, overflow: 'hidden',
-          border: 'none', boxShadow: '0 4px 24px rgba(0,0,0,0.06)',
+          marginBottom: 24, borderRadius: 18, overflow: 'hidden',
+          boxShadow: 'var(--shadow-card)',
         }}
         styles={{ body: { padding: 0 } }}
       >

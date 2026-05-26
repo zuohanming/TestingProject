@@ -33,8 +33,15 @@ export default function SystemLogs() {
 
   return (
     <div>
-      <h2>系统日志</h2>
-      <Table rowKey="id" columns={columns} dataSource={logs} loading={loading} style={{ marginTop: 16 }} />
+      <div className="page-header">
+        <div>
+          <h2>系统日志</h2>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13, marginTop: 2 }}>
+            查看接口请求、响应状态与耗时记录
+          </p>
+        </div>
+      </div>
+      <Table rowKey="id" columns={columns} dataSource={logs} loading={loading} />
     </div>
   );
 }

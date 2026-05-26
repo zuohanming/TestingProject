@@ -120,8 +120,18 @@ export default function Environments() {
 
   return (
     <div>
-      <div style={{ marginBottom: 16 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+      <div className="page-header">
+        <div>
+          <h2>环境管理</h2>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13, marginTop: 2 }}>
+            管理不同项目的 Base URL、变量与默认请求头
+          </p>
+        </div>
+        <Button type="primary" onClick={() => { setEditing(null); form.resetFields(); setModalOpen(true); }}>
+          新建环境
+        </Button>
+      </div>
+      <div className="page-toolbar">
           <Space size="middle">
             <Select
               style={{ width: 200 }}
@@ -141,10 +151,6 @@ export default function Environments() {
             />
             <Button type="primary" onClick={handleFilter}>筛选</Button>
           </Space>
-          <Button type="primary" onClick={() => { setEditing(null); form.resetFields(); setModalOpen(true); }}>
-            新建环境
-          </Button>
-        </div>
       </div>
 
       <Table

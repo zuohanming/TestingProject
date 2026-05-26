@@ -35,7 +35,16 @@ export default function SystemSettings() {
 
   return (
     <div>
-      <Card title="系统设置" extra={<Button type="primary" loading={saving} onClick={handleSave}>保存设置</Button>}>
+      <div className="page-header">
+        <div>
+          <h2>系统设置</h2>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13, marginTop: 2 }}>
+            配置平台保留周期与系统级参数
+          </p>
+        </div>
+        <Button type="primary" loading={saving} onClick={handleSave}>保存设置</Button>
+      </div>
+      <Card>
         <Form form={form} layout="vertical" style={{ maxWidth: 500 }}>
           {Object.keys(labelMap).map((key) => (
             <Form.Item key={key} name={key} label={labelMap[key]}

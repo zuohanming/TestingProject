@@ -114,8 +114,15 @@ export default function Roles() {
 
   return (
     <div>
-      <h2>角色管理</h2>
-      <Button type='primary' onClick={openCreate} style={{ marginBottom: 16 }}>新建角色</Button>
+      <div className="page-header">
+        <div>
+          <h2>角色管理</h2>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13, marginTop: 2 }}>
+            管理 RBAC 角色与资源权限
+          </p>
+        </div>
+        <Button type='primary' onClick={openCreate}>新建角色</Button>
+      </div>
       <Table rowKey='id' columns={columns} dataSource={roles} loading={loading} />
 
       <Modal title={editingRole ? '编辑角色' : '新建角色'} open={editOpen}

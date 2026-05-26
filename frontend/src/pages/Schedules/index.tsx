@@ -139,8 +139,16 @@ export default function Schedules() {
 
   return (
     <div>
-      <div style={{ marginBottom: 16 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+      <div className="page-header">
+        <div>
+          <h2>定时调度</h2>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13, marginTop: 2 }}>
+            按项目配置用例、套件的周期执行计划
+          </p>
+        </div>
+        <Button type="primary" onClick={openCreate}>新建调度</Button>
+      </div>
+      <div className="page-toolbar">
           <Space size="middle">
             <Select
               style={{ width: 200 }}
@@ -160,8 +168,6 @@ export default function Schedules() {
             />
             <Button type="primary" onClick={handleFilter}>筛选</Button>
           </Space>
-          <Button type="primary" onClick={openCreate}>新建调度</Button>
-        </div>
       </div>
 
       <Table

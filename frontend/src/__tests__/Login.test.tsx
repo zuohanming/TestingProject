@@ -27,13 +27,13 @@ describe('Login 页面', () => {
 
   it('应渲染页面标题', () => {
     renderLogin();
-    expect(screen.getByText('自动化测试平台')).toBeDefined();
+    expect(screen.getByRole('heading', { name: '自动化测试平台' })).toBeDefined();
   });
 
   it('应包含登录和注册 Tab', () => {
     renderLogin();
-    expect(screen.getByText('登录')).toBeDefined();
-    expect(screen.getByText('注册')).toBeDefined();
+    expect(screen.getByRole('tab', { name: '用户名' })).toBeDefined();
+    expect(screen.getByRole('tab', { name: '注册' })).toBeDefined();
   });
 
   it('应渲染输入框', () => {

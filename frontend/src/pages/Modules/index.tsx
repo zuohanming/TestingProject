@@ -159,7 +159,16 @@ export default function Modules() {
   ];
 
   return (
-    <div style={{ display: 'flex', gap: 16, height: 'calc(100vh - 130px)' }}>
+    <div>
+      <div className="page-header">
+        <div>
+          <h2>模块管理</h2>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13, marginTop: 2 }}>
+            维护项目模块树，辅助用例归类与筛选
+          </p>
+        </div>
+      </div>
+    <div className="page-split">
       {/* 左侧：项目-模块树 */}
       <Card
         size="small"
@@ -178,8 +187,8 @@ export default function Modules() {
       </Card>
 
       {/* 右侧：工具栏 + 表格 */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-        <div style={{ marginBottom: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="page-split-main">
+        <div className="page-toolbar">
           <Space size="middle">
             <Input
               style={{ width: 220 }}
@@ -225,9 +234,11 @@ export default function Modules() {
             />
             <Button type="primary" icon={<PlusOutlined />} onClick={handleAdd} loading={saving}>
               添加模块
-            </Button>
-          </div>
-        )}
+          </Button>
+        </div>
+      )}
+      </div>
+    </div>
 
         <Modal
           title="批量添加模块"
@@ -246,7 +257,6 @@ export default function Modules() {
             每行一个模块路径，已存在的模块将被自动跳过
           </div>
         </Modal>
-      </div>
     </div>
   );
 }

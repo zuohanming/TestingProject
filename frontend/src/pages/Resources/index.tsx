@@ -98,8 +98,15 @@ export default function Resources() {
 
   return (
     <div>
-      <h2>资源管理</h2>
-      <Button type='primary' onClick={() => openCreate(null)} style={{ marginBottom: 16 }}>新建资源</Button>
+      <div className="page-header">
+        <div>
+          <h2>资源管理</h2>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13, marginTop: 2 }}>
+            维护菜单资源与权限资源树
+          </p>
+        </div>
+        <Button type='primary' onClick={() => openCreate(null)}>新建资源</Button>
+      </div>
       <Table rowKey='id' columns={columns} dataSource={flattenTree(resources)} loading={loading}
         pagination={false} size='small' />
 

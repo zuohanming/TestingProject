@@ -173,16 +173,18 @@ export default function MainLayout() {
   const selectedKey = findSelectedKey();
 
   return (
-    <Layout style={{ minHeight: '100vh' }}>
-      {/* 侧边栏 — 白色 Vue 清新风格 */}
+    <Layout style={{ minHeight: '100vh', background: 'var(--gradient-hero)' }}>
+      {/* 侧边栏 */}
       <Sider
         trigger={null}
         collapsible
         collapsed={collapsed}
         width={240}
         style={{
-          background: '#FFFFFF',
-          borderRight: '1px solid #E2E8F0',
+          background: 'rgba(255,255,255,0.92)',
+          borderRight: '1px solid #D7DCE5',
+          boxShadow: '12px 0 30px rgba(47,102,176,0.06)',
+          backdropFilter: 'blur(18px)',
         }}
       >
         {/* Logo 区域 */}
@@ -192,28 +194,31 @@ export default function MainLayout() {
           alignItems: 'center',
           justifyContent: 'center',
           gap: 8,
-          borderBottom: '1px solid #F1F5F9',
+          borderBottom: '1px solid #EEF4FB',
           marginBottom: 4,
         }}>
+          <span style={{
+            display: 'inline-grid',
+            placeItems: 'center',
+            width: collapsed ? 34 : 30,
+            height: collapsed ? 34 : 30,
+            borderRadius: 10,
+            background: 'linear-gradient(145deg, #178bff, #0858df)',
+            color: '#fff',
+            fontWeight: 800,
+            boxShadow: '0 10px 22px rgba(24,119,242,0.22)',
+          }}>
+            {collapsed ? 'T' : '自'}
+          </span>
           {!collapsed && (
             <span style={{
               fontWeight: 800,
               fontSize: 18,
               color: '#0F172A',
-              letterSpacing: -0.5,
+              letterSpacing: 0,
               fontFamily: "'Inter', 'Fira Sans', system-ui, sans-serif",
             }}>
-              <span style={{ color: '#4F46E5' }}>Test</span>Platform
-            </span>
-          )}
-          {collapsed && (
-            <span style={{
-              fontWeight: 800,
-              fontSize: 16,
-              color: '#4F46E5',
-              fontFamily: "'Inter', 'Fira Sans', system-ui, sans-serif",
-            }}>
-              TP
+              自动化测试平台
             </span>
           )}
         </div>
@@ -239,13 +244,14 @@ export default function MainLayout() {
       <Layout>
         {/* 顶栏 — 白色清爽 */}
         <Header style={{
-          background: '#FFFFFF',
+          background: 'rgba(255,255,255,0.86)',
           padding: '0 24px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          borderBottom: '1px solid #E2E8F0',
-          boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+          borderBottom: '1px solid #D7DCE5',
+          boxShadow: '0 8px 24px rgba(47,102,176,0.06)',
+          backdropFilter: 'blur(18px)',
           height: 56,
           lineHeight: '56px',
           position: 'sticky',
@@ -272,7 +278,24 @@ export default function MainLayout() {
         </Header>
 
         {/* 内容区 */}
-        <Content style={{ background: '#F8FAFC', padding: 24, minHeight: 280, position: 'relative', zIndex: 1 }}>
+        <Content style={{
+          position: 'relative',
+          zIndex: 1,
+          minHeight: 280,
+          padding: 24,
+          background: 'transparent',
+          overflow: 'hidden',
+        }}>
+          <div style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: -1,
+            pointerEvents: 'none',
+            backgroundImage: [
+              'linear-gradient(28deg, transparent 0 58%, rgba(88,142,218,0.15) 58.1%, transparent 58.4%)',
+              'linear-gradient(-18deg, transparent 0 78%, rgba(255,255,255,0.7) 78.1%, transparent 78.4%)',
+            ].join(','),
+          }} />
           <Outlet />
         </Content>
       </Layout>
