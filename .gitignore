@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+node_modules/
+dist/
+.vite/
+screenshots/
+*.log
+venv/
+.claude/
+design-system/

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>测试报告 #{{ execution.id }}</title>
+<style>
+  :root {
+    --green: #52c41a; --red: #ff4d4f; --blue: #1677ff; --orange: #fa8c16;
+    --text: #262626; --text2: #595959; --text3: #8c8c8c; --border: #f0f0f0;
+    --bg: #fafafa; --radius: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--text); background: #f5f6fa; line-height: 1.6; padding: 32px 40px;
+  }
+
+  .report { max-width: 900px; margin: 0 auto; }
+
+  /* 顶部横幅 */
+  .hero {
+    background: #fff; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06); margin-bottom: 20px;
+  }
+  .hero-top {
+    padding: 28px 36px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 4px solid;
+  }
+  .hero-top.pass    { background: linear-gradient(135deg, #f6ffed 0%, #d9f7be 100%); border-color: var(--green); }
+  .hero-top.fail    { background: linear-gradient(135deg, #fff2f0 0%, #ffccc7 100%); border-color: var(--red); }
+  .hero-top.error   { background: linear-gradient(135deg, #fff1f0 0%, #ffa39e 100%); border-color: #cf1322; }
+  .hero-top.running { background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border-color: var(--blue); }
+  .hero-top.pending, .hero-top.cancelled { background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%); border-color: #d9d9d9; }
+
+  .hero-title { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+  .hero-id    { color: #bbb; font-weight: 400; font-size: 16px; margin-left: 6px; }
+
+  .hero-badge {
+    display: inline-block; padding: 4px 14px; border-radius: 12px;
+    font-size: 13px; font-weight: 600;
+  }
+  .hero-badge.pass  { background: rgba(82,196,26,0.15); color: var(--green); }
+  .hero-badge.fail  { background: rgba(255,77,79,0.15); color: var(--red); }
+  .hero-badge.error { background: rgba(207,19,34,0.15); color: #cf1322; }
+  .hero-badge.running { background: rgba(24,119,255,0.15); color: var(--blue); }
+  .hero-badge.pending, .hero-badge.cancelled { background: rgba(0,0,0,0.06); color: #999; }
+
+  .hero-subtitle { font-size: 13px; color: var(--text3); margin-top: 6px; }
+
+  /* 四列指标 */
+  .metrics { display: flex; background: #fff; padding: 16px 36px; }
+  .metric { flex: 1; text-align: center; padding: 12px 8px; border-right: 1px solid var(--border); }
+  .metric:last-child { border-right: none; }
+  .metric-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; }
+  .metric-value { font-size: 15px; font-weight: 600; color: var(--text); margin-top: 2px; }
+
+  /* 分段卡片 */
+  .section {
+    background: #fff; border-radius: 12px; padding: 24px 32px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04); margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: 15px; font-weight: 600; margin-bottom: 16px;
+    padding-bottom: 10px; border-bottom: 2px solid #f0f0f0;
+  }
+  .section-title .dot {
+    display: inline-block; width: 6px; height: 22px; border-radius: 3px;
+    margin-right: 8px; vertical-align: middle; position: relative; top: -1px;
+  }
+
+  /* 统计卡片行 */
+  .stat-row { display: flex; gap: 16px; margin-bottom: 20px; }
+  .stat-card {
+    flex: 1; border-radius: 10px; padding: 18px 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .stat-icon { font-size: 30px; }
+  .stat-num  { font-size: 26px; font-weight: 700; line-height: 1.1; }
+  .stat-lbl  { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  /* 步骤列表 */
+  .step-item {
+    display: flex; align-items: center; gap: 14px; padding: 10px 16px;
+    border-radius: var(--radius); margin-bottom: 6px; border: 1px solid;
+  }
+  .step-item.pass { background: #fcfff5; border-color: #d9f7be; }
+  .step-item.fail { background: #fffbf0; border-color: #ffccc7; }
+
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 12px; font-weight: 700;
+  }
+  .step-num.pass { background: var(--green); }
+  .step-num.fail { background: var(--red); }
+
+  .step-body { flex: 1; min-width: 0; }
+  .step-action { font-size: 14px; font-weight: 600; }
+  .step-desc   { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .step-value  {
+    display: inline-block; padding: 1px 8px; border-radius: 4px;
+    background: #e6f7ff; color: #0958d9; font-size: 12px;
+    font-family: "SF Mono", "Consolas", monospace; margin-left: 6px;
+  }
+  .step-meta { text-align: right; flex-shrink: 0; font-size: 12px; }
+  .step-ms   { color: var(--text3); font-family: "SF Mono", "Consolas", monospace; }
+
+  /* 截图网格 */
+  .shot-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .shot-card {
+    width: calc(33.33% - 8px); border-radius: var(--radius);
+    overflow: hidden; border: 1px solid var(--border); background: #fff;
+  }
+  .shot-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
+  .shot-card .shot-label { padding: 6px 10px; font-size: 11px; color: var(--text3); background: var(--bg); }
+
+  /* 表格 */
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px 14px; text-align: left; font-size: 13px; }
+  th { background: #fafafa; font-weight: 600; color: var(--text2); font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; }
+  td { border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+
+  /* 标签 */
+  .tag {
+    display: inline-block; padding: 1px 10px; border-radius: 10px;
+    font-size: 12px; font-weight: 600;
+  }
+  .tag.green  { background: #f6ffed; color: var(--green); }
+  .tag.red    { background: #fff2f0; color: var(--red); }
+  .tag.blue   { background: #e6f7ff; color: var(--blue); }
+  .tag.gray   { background: #f5f5f5; color: #999; }
+
+  /* 代码块 */
+  pre {
+    background: #1a1a2e; color: #e0e0e0; padding: 16px; border-radius: var(--radius);
+    font-size: 12px; line-height: 1.6; overflow-x: auto; max-height: 420px;
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+  }
+
+  /* 页脚 */
+  .report-footer {
+    text-align: center; padding: 20px 0; color: #ccc; font-size: 11px; margin-top: 12px;
+  }
+
+  /* 打印 */
+  @media print {
+    body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hero, .section { box-shadow: none; border: 1px solid #eee; break-inside: avoid; }
+    .report-footer { position: fixed; bottom: 0; width: 100%; }
+    .shot-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="report">
+
+  <!-- ====== 顶部横幅 ====== -->
+  {% set status_css = execution.status if execution.status in ('passed','failed','error','running') else 'pending' %}
+  <div class="hero">
+    <div class="hero-top {{ status_css }}">
+      <div>
+        <div style="font-size:11px;color:#999;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Automated Test Report</div>
+        <div class="hero-title">测试报告<span class="hero-id">#{{ execution.id }}</span></div>
+        <div class="hero-subtitle">
+          <span class="hero-badge {{ status_css }}">{{ status_label }}</span>
+          &nbsp;
+          <span class="tag gray">{{ type_label }}</span>
+          {% if pass_rate is defined and pass_rate is not none %}
+          &nbsp;
+          <span class="tag {{ 'green' if pass_rate >= 80 else 'red' }}">{{ pass_rate }}% 通过率</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">总耗时</div><div class="metric-value">{{ duration }}</div></div>
+      <div class="metric"><div class="metric-label">开始时间</div><div class="metric-value">{{ started_at }}</div></div>
+      <div class="metric"><div class="metric-label">结束时间</div><div class="metric-value">{{ finished_at }}</div></div>
+      <div class="metric"><div class="metric-label">报告生成</div><div class="metric-value">{{ generated_at }}</div></div>
+    </div>
+  </div>
+
+  <!-- ====== UI 测试 ====== -->
+  {% if execution.case_type == 'ui' %}
+  {% set steps = result.step_results or [] %}
+  {% set passed_steps = steps | selectattr('passed', 'true') | list | length %}
+  {% set failed_steps = steps | length - passed_steps %}
+  {% set screenshots = result.screenshots or [] %}
+  {% set action_map = {'navigate':'导航','click':'点击','fill':'输入','type':'键入','wait':'等待','screenshot':'截图','assert_text':'断言文本','assert_visible':'断言可见'} %}
+
+  <div class="stat-row">
+    <div class="stat-card" style="background:#f0f5ff;">
+      <div class="stat-icon" style="color:#2f54eb;">&#128203;</div>
+      <div><div class="stat-num" style="color:#2f54eb;">{{ steps|length }}</div><div class="stat-lbl">总步骤数</div></div>
+    </div>
+    <div class="stat-card" style="background:#f6ffed;">
+      <div class="stat-icon" style="color:#52c41a;">&#10004;</div>
+      <div><div class="stat-num" style="color:#52c41a;">{{ passed_steps }}</div><div class="stat-lbl">通过</div></div>
+    </div>
+    <div class="stat-card" style="background:#fff2f0;">
+      <div class="stat-icon" style="color:#ff4d4f;">&#10008;</div>
+      <div><div class="stat-num" style="color:#ff4d4f;">{{ failed_steps }}</div><div class="stat-lbl">失败</div></div>
+    </div>
+    <div class="stat-card" style="background:#fff7e6;">
+      <div class="stat-icon" style="color:#fa8c16;">&#128247;</div>
+      <div><div class="stat-num" style="color:#fa8c16;">{{ screenshots|length }}</div><div class="stat-lbl">截图</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:var(--blue);"></span>步骤执行明细</div>
+    {% for s in steps %}
+    <div class="step-item {{ 'pass' if s.passed else 'fail' }}">
+      <div class="step-num {{ 'pass' if s.passed else 'fail' }}">{{ s.step }}</div>
+      <div class="step-body">
+        <span class="step-action">{{ action_map.get(s.action, s.action) }}</span>
+        {% if s.action in ('fill','type') and s.value %}
+        <span class="step-value">{{ s.value[:60] }}</span>
+        {% endif %}
+        {% if s.action == 'click' and s.selector %}
+        <span style="font-size:11px;color:#999;margin-left:4px;">{{ s.selector[:40] }}</span>
+        {% endif %}
+        {% if s.description %}<div class="step-desc">{{ s.description }}</div>{% endif %}
+      </div>
+      <div class="step-meta">
+        <span class="tag {{ 'green' if s.passed else 'red' }}">{{ '通过' if s.passed else '失败' }}</span>
+        {% if s.message %}<div style="color:#ff4d4f;font-size:11px;margin-top:2px;max-width:180px;">{{ s.message[:60] }}</div>{% endif %}
+        <div class="step-ms" style="margin-top:2px;">{{ s.elapsed_ms }}ms</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if screenshots %}
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:var(--orange);"></span>测试截图 · {{ screenshots|length }} 张</div>
+    <div class="shot-grid">
+      {% for ss in screenshots %}
+      <div class="shot-card">
+        <div style="height:140px;background:#e8e8e8;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:24px;">&#128247;</div>
+        <div class="shot-label">{{ ss.name }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% endif %}
+
+  <!-- ====== API 测试 ====== -->
+  {% if execution.case_type == 'api' %}
+  {% set assertions = result.assertion_results or [] %}
+
+  <div class="stat-row">
+    <div class="stat-card" style="background:#f0f5ff;">
+      <div class="stat-icon" style="color:#2f54eb;">&#128279;</div>
+      <div><div class="stat-num" style="color:#2f54eb;">{{ result.status_code or '-' }}</div><div class="stat-lbl">HTTP 状态码</div></div>
+    </div>
+    <div class="stat-card" style="background:#f6ffed;">
+      <div class="stat-icon" style="color:#52c41a;">&#9201;</div>
+      <div><div class="stat-num" style="color:#52c41a;">{{ result.elapsed_ms }}ms</div><div class="stat-lbl">响应耗时</div></div>
+    </div>
+    <div class="stat-card" style="background:{{ '#f6ffed' if result.passed else '#fff2f0' }};">
+      <div class="stat-icon" style="color:{{ '#52c41a' if result.passed else '#ff4d4f' }};">{{ '&#10004;' if result.passed else '&#10008;' }}</div>
+      <div><div class="stat-num" style="color:{{ '#52c41a' if result.passed else '#ff4d4f' }};">{{ '通过' if result.passed else '失败' }}</div><div class="stat-lbl">测试结果</div></div>
+    </div>
+    <div class="stat-card" style="background:#f0f5ff;">
+      <div class="stat-icon" style="color:#2f54eb;">&#10003;</div>
+      <div><div class="stat-num" style="color:#2f54eb;">{{ assertions|length }}</div><div class="stat-lbl">断言数量</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:var(--green);"></span>断言详情</div>
+    <table>
+      <tr><th style="width:50px;">#</th><th style="width:80px;">结果</th><th>详情</th></tr>
+      {% for a in assertions %}
+      <tr>
+        <td style="color:#999;">{{ loop.index }}</td>
+        <td><span class="tag {{ 'green' if a.passed else 'red' }}">{{ '通过' if a.passed else '失败' }}</span></td>
+        <td>{{ a.message }}</td>
+      </tr>
+      {% endfor %}
+      {% if not assertions %}
+      <tr><td colspan="3" style="color:#999;text-align:center;padding:20px;">无断言数据</td></tr>
+      {% endif %}
+    </table>
+  </div>
+
+  {% if result.response_body %}
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:#722ed1;"></span>响应内容</div>
+    <pre>{% if result.response_body is string %}{{ result.response_body[:5000] }}{% else %}{{ result.response_body | tojson(indent=2) }}{% endif %}</pre>
+  </div>
+  {% endif %}
+  {% endif %}
+
+  <!-- ====== 套件 ====== -->
+  {% if execution.case_type == 'suite' %}
+  {% set total = result.total or 0 %}
+  {% set passed = result.passed or 0 %}
+  {% set failed = result.failed or (total - passed) %}
+
+  <div class="stat-row">
+    <div class="stat-card" style="background:#f0f5ff;">
+      <div class="stat-icon" style="color:#2f54eb;">&#128203;</div>
+      <div><div class="stat-num" style="color:#2f54eb;">{{ total }}</div><div class="stat-lbl">总用例数</div></div>
+    </div>
+    <div class="stat-card" style="background:#f6ffed;">
+      <div class="stat-icon" style="color:#52c41a;">&#10004;</div>
+      <div><div class="stat-num" style="color:#52c41a;">{{ passed }}</div><div class="stat-lbl">通过</div></div>
+    </div>
+    <div class="stat-card" style="background:#fff2f0;">
+      <div class="stat-icon" style="color:#ff4d4f;">&#10008;</div>
+      <div><div class="stat-num" style="color:#ff4d4f;">{{ failed }}</div><div class="stat-lbl">失败</div></div>
+    </div>
+    <div class="stat-card" style="background:{{ '#f6ffed' if pass_rate >= 80 else '#fff2f0' }};">
+      <div class="stat-icon" style="color:{{ '#52c41a' if pass_rate >= 80 else '#ff4d4f' }};">&#128202;</div>
+      <div><div class="stat-num" style="color:{{ '#52c41a' if pass_rate >= 80 else '#ff4d4f' }};">{{ pass_rate }}%</div><div class="stat-lbl">通过率</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:var(--blue);"></span>用例执行明细</div>
+    <table>
+      <tr><th>用例名称</th><th>类型</th><th>结果</th><th>耗时</th></tr>
+      {% for cr in result.case_results %}
+      <tr>
+        <td><strong>{{ cr.name }}</strong></td>
+        <td><span class="tag gray">{{ cr.type }}</span></td>
+        <td>
+          {% if cr.report and cr.report.passed %}
+          <span class="tag green">通过</span>
+          {% else %}
+          <span class="tag red">失败</span>
+          {% endif %}
+        </td>
+        <td style="font-family:monospace;font-size:12px;">{{ cr.report.elapsed_ms if cr.report else '-' }}ms</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endif %}
+
+  <!-- ====== 页脚 ====== -->
+  <div class="report-footer">
+    自动化测试平台 &middot; 报告由系统自动生成 &middot; {{ generated_at }}
+  </div>
+
+</div>
+</body>
+</html>
